@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heavyweight Pullover Hoodie — Sample Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161513;
+    --ink-soft:#6B665D;
+    --line:#E7E3D9;
+    --accent:#C8891A;
+    --accent-deep:#9C6812;
+    --bg:#FFFFFF;
+    --panel:#F7F5EF;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  @media (max-width:600px){.wrap{padding:0 16px;}}
+
+  /* ---------- header ---------- */
+  .announce{
+    background:var(--ink);
+    color:#fff;
+    text-align:center;
+    font-size:0.75rem;
+    letter-spacing:0.03em;
+    padding:8px 12px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,0.94);
+    backdrop-filter:blur(6px);
+    z-index:20;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.35rem;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--accent-deep);}
+  .header-icons{display:flex;gap:18px;align-items:center;}
+  .header-icons svg{width:20px;height:20px;stroke:var(--ink);cursor:pointer;}
+
+  .breadcrumb{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    padding:18px 0 0;
+  }
+  .breadcrumb a:hover{color:var(--accent-deep);}
+
+  /* ---------- product layout ---------- */
+  .product{
+    display:grid;
+    grid-template-columns:88px 1fr 1fr;
+    gap:24px;
+    padding:20px 0 40px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .product{grid-template-columns:1fr;}
+  }
+
+  .thumbs{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  @media (max-width:900px){
+    .thumbs{
+      flex-direction:row;
+      overflow-x:auto;
+      order:2;
+      padding-bottom:4px;
+    }
+  }
+  .thumb{
+    width:76px;height:76px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:var(--panel);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s ease;
+    flex-shrink:0;
+  }
+  .thumb.active{border-color:var(--accent);}
+  .thumb svg{width:32px;height:32px;opacity:.55;}
+
+  .gallery-main{
+    border-radius:var(--radius);
+    background:var(--panel);
+    aspect-ratio:4/5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  @media (max-width:900px){.gallery-main{order:1;}}
+  .badge-new{
+    position:absolute;
+    top:16px;left:16px;
+    background:var(--ink);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;
+    letter-spacing:0.08em;
+    padding:6px 10px;
+    border-radius:6px;
+    text-transform:uppercase;
+    z-index:2;
+  }
+  .garment-icon{width:44%;max-width:260px;color:var(--ink);opacity:.7;}
+
+  .info{padding-top:4px;}
+  @media (max-width:900px){.info{order:3;}}
+
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    margin-bottom:8px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.9rem;
+    line-height:1.15;
+    margin:0 0 8px;
+  }
+  .rating{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .stars{color:#D8D2C2;letter-spacing:1px;}
+  .desc{color:var(--ink-soft);font-size:0.95rem;margin:0 0 4px;}
+  .spec{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin:10px 0 4px;
+  }
+
+  .divider{border:none;border-top:1px solid var(--line);margin:20px 0;}
+
+  .field-label{
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink);
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .field-label .sel{color:var(--ink-soft);font-weight:400;text-transform:none;letter-spacing:0;}
+
+  .sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .size-btn{
+    min-width:48px;
+    padding:10px 14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#fff;
+    font-size:0.85rem;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .size-btn:hover{border-color:var(--ink);}
+  .size-btn.active{border-color:var(--ink);background:var(--ink);color:#fff;}
+
+  .swatches{display:flex;gap:10px;margin-bottom:22px;}
+  .swatch{
+    width:32px;height:32px;
+    border-radius:50%;
+    cursor:pointer;
+    border:2px solid transparent;
+    box-shadow:0 0 0 1px var(--line) inset;
+  }
+  .swatch.active{border-color:var(--accent-deep);}
+
+  .price-row{display:flex;align-items:baseline;gap:10px;margin:24px 0 18px;}
+  .price{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:600;}
+  .price-note{font-size:0.78rem;color:var(--ink-soft);}
+
+  .qty-cart{display:flex;gap:12px;align-items:stretch;margin-bottom:8px;}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .qty button{width:40px;border:none;background:transparent;font-size:1.1rem;cursor:pointer;color:var(--ink);}
+  .qty button:hover{background:var(--panel);}
+  .qty input{width:36px;border:none;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.9rem;background:transparent;}
+  .add-btn{
+    flex:1;background:var(--ink);color:#fff;border:none;border-radius:10px;
+    font-weight:600;font-size:0.95rem;cursor:pointer;transition:background .15s ease;
+  }
+  .add-btn:hover{background:var(--accent-deep);}
+
+  .certs{
+    display:flex;gap:20px;flex-wrap:wrap;align-items:center;
+    margin:28px 0 6px;padding-top:20px;border-top:1px solid var(--line);
+  }
+  .cert{
+    font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;
+    text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);
+    padding:7px 10px;border-radius:6px;
+  }
+
+  /* ---------- accordions ---------- */
+  .accordions{padding:8px 0 20px;}
+  .acc-item{border-top:1px solid var(--line);}
+  .acc-item:last-child{border-bottom:1px solid var(--line);}
+  .acc-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 4px;cursor:pointer;
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;
+  }
+  .acc-plus{width:22px;height:22px;position:relative;flex-shrink:0;}
+  .acc-plus::before,.acc-plus::after{content:'';position:absolute;background:var(--ink);top:50%;left:50%;transform:translate(-50%,-50%);}
+  .acc-plus::before{width:14px;height:2px;}
+  .acc-plus::after{width:2px;height:14px;transition:transform .2s ease;}
+  .acc-item.open .acc-plus::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:0.9rem;color:var(--ink-soft);line-height:1.6;}
+  .acc-body-inner{padding:0 4px 18px;}
+  .acc-item.open .acc-body{max-height:300px;}
+
+  /* ---------- related products ---------- */
+  .related{padding:50px 0 60px;border-top:1px solid var(--line);}
+  .related h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;margin:0 0 22px;
+  }
+  .related-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){.related-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.related-grid{grid-template-columns:1fr 1fr;gap:14px;}}
+  .rp-card{cursor:pointer;}
+  .rp-image{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    aspect-ratio:4/5;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;
+    overflow:hidden;
+    transition:border-color .15s ease;
+  }
+  .rp-card:hover .rp-image{border-color:var(--accent);}
+  .rp-image svg{width:38%;color:var(--ink);opacity:.6;}
+  .rp-name{font-size:0.88rem;font-weight:500;margin:0 0 4px;}
+  .rp-price{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--ink-soft);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--panel);border-top:1px solid var(--line);margin-top:20px;}
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.1fr 1fr 1fr 1.2fr;
+    gap:32px;
+    padding:50px 0 40px;
+  }
+  @media (max-width:800px){
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:480px){
+    .footer-top{grid-template-columns:1fr;}
+  }
+  .footer-col h4{
+    font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin:0 0 16px;
+  }
+  .footer-col a{
+    display:block;font-size:0.88rem;color:var(--ink-soft);margin-bottom:11px;
+    transition:color .15s ease;
+  }
+  .footer-col a:hover{color:var(--accent-deep);}
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:0.85rem;color:var(--ink-soft);line-height:1.6;margin:0 0 18px;max-width:260px;}
+  .contact-btn{
+    display:inline-block;background:var(--ink);color:#fff;
+    padding:11px 20px;border-radius:8px;font-size:0.85rem;font-weight:600;
+    margin-bottom:6px;
+  }
+  .contact-btn:hover{background:var(--accent-deep);}
+
+  .newsletter p{font-size:0.85rem;color:var(--ink-soft);margin:0 0 14px;line-height:1.5;}
+  .newsletter-form{display:flex;border-bottom:1.5px solid var(--ink);padding-bottom:8px;}
+  .newsletter-form input{
+    flex:1;border:none;background:transparent;font-size:0.88rem;outline:none;
+    font-family:'Inter',sans-serif;color:var(--ink);
+  }
+  .newsletter-form button{
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    display:flex;align-items:center;
+  }
+  .newsletter-form button svg{width:18px;height:18px;}
+
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    text-align:center;
+    padding:22px 0;
+  }
+  .footer-bottom .logo{
+    display:inline-block;margin-bottom:8px;font-size:1.1rem;
+  }
+  .footer-bottom p{
+    font-size:0.72rem;color:var(--ink-soft);margin:0;
+    font-family:'JetBrains Mono',monospace;letter-spacing:0.02em;
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Sample Store · Print-on-Demand Apparel — Demo Page for Client Review</div>
+
+<header>
+  <div class="logo">Field<span>&</span>Fold</div>
+  <div class="header-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 4h2l2.4 12.2a2 2 0 002 1.8h8.2a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="breadcrumb">
+    <a href="#">Home</a> / <a href="#">Adult</a> / <a href="#">Hoodies</a> / Heavyweight Pullover
+  </div>
+
+  <div class="product">
+
+    <div class="thumbs">
+      <div class="thumb active" data-view="front">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3l4 2 4-2 3 3-2 3-2-1v11H7V8L5 9 3 6z"/></svg>
+      </div>
+      <div class="thumb" data-view="back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3l4 2 4-2 3 3-2 3-2-1v11H7V8L5 9 3 6z" transform="scale(1,-1) translate(0,-24)"/></svg>
+      </div>
+      <div class="thumb" data-view="flat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="14" height="15" rx="2"/><path d="M9 5V3h6v2"/></svg>
+      </div>
+      <div class="thumb" data-view="detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+      </div>
+    </div>
+
+    <div class="gallery-main">
+      <div class="badge-new">New</div>
+      <svg class="garment-icon" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3">
+        <path d="M60 20 L100 40 L140 20 L175 45 L155 75 L135 60 V200 H65 V60 L45 75 L25 45 Z" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M78 40 Q100 65 122 40" stroke-linecap="round"/>
+        <rect x="75" y="130" width="50" height="30" rx="6"/>
+      </svg>
+    </div>
+
+    <div class="info">
+      <div class="kicker">Heavyweight Collection</div>
+      <h1>Heavyweight Pullover Hoodie</h1>
+      <div class="rating"><span class="stars">★★★★★</span> No reviews yet · <a href="#">Write a review</a></div>
+      <p class="desc">Garment-dyed, prepared-for-print blank built for screen and DTG work.</p>
+      <p class="spec">400 GSM · 80% Cotton / 20% Recycled Poly · Unisex Fit</p>
+
+      <hr class="divider">
+
+      <div class="field-label">Size <span class="sel" id="sizeSel">M</span></div>
+      <div class="sizes">
+        <button class="size-btn" data-size="S">S</button>
+        <button class="size-btn active" data-size="M">M</button>
+        <button class="size-btn" data-size="L">L</button>
+        <button class="size-btn" data-size="XL">XL</button>
+        <button class="size-btn" data-size="2XL">2XL</button>
+        <button class="size-btn" data-size="3XL">3XL</button>
+      </div>
+
+      <div class="field-label">Colour <span class="sel" id="colorSel">Bone</span></div>
+      <div class="swatches">
+        <div class="swatch active" style="background:#EFE9DD" data-color="Bone"></div>
+        <div class="swatch" style="background:#2B2A28" data-color="Ink Black"></div>
+        <div class="swatch" style="background:#7C6A52" data-color="Clay"></div>
+        <div class="swatch" style="background:#4C5B52" data-color="Moss"></div>
+      </div>
+
+      <div class="price-row">
+        <div class="price">$54.00</div>
+        <div class="price-note">AUD · incl. GST</div>
+      </div>
+
+      <div class="qty-cart">
+        <div class="qty">
+          <button id="qtyMinus">−</button>
+          <input type="text" id="qtyVal" value="1" readonly>
+          <button id="qtyPlus">+</button>
+        </div>
+        <button class="add-btn" id="addBtn">Add to Cart</button>
+      </div>
+
+      <div class="certs">
+        <span class="cert">OEKO-TEX</span>
+        <span class="cert">Print-Ready</span>
+        <span class="cert">Ships 2–4 Days</span>
+        <span class="cert">Fair Labor</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordions">
+    <div class="acc-item open">
+      <div class="acc-head"><span>Product Details</span><span class="acc-plus"></span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Heavyweight fleece built to hold up under repeat printing and washing. Ribbed cuffs and hem, double-lined hood with matching drawcord, and a kangaroo pocket. Pre-shrunk for consistent sizing after print curing.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head"><span>Sizing Guide</span><span class="acc-plus"></span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        True to size. For an oversized fit, size up. Full chest and length measurements by size are listed in the store's size chart.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head"><span>Shipping &amp; Returns</span><span class="acc-plus"></span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Printed-on-demand items ship within 2–4 business days. Unprinted blanks in stock sizes ship next business day. See the full returns policy at checkout.
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head"><span>Sustainability</span><span class="acc-plus"></span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        Made with a cotton/recycled-polyester blend and OEKO-TEX certified dyeing process to reduce water and chemical use.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>You may also like</h2>
+    <div class="related-grid">
+
+      <div class="rp-card">
+        <div class="rp-image">
+          <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3">
+            <rect x="55" y="30" width="90" height="150" rx="10"/>
+            <path d="M55 55 L30 65 L40 90 L55 80" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M145 55 L170 65 L160 90 L145 80" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="rp-name">Classic Crewneck Tee</p>
+        <p class="rp-price">$28.00 AUD</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-image">
+          <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M60 20 L100 40 L140 20 L175 45 L155 75 L135 60 V200 H65 V60 L45 75 L25 45 Z" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M78 40 Q100 65 122 40" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="rp-name">Zip-Up Fleece Hoodie</p>
+        <p class="rp-price">$62.00 AUD</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-image">
+          <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M55 40 h90 v140 h-90 z"/>
+            <path d="M55 40 L45 20 h110 l-10 20"/>
+          </svg>
+        </div>
+        <p class="rp-name">Relaxed Sweatpants</p>
+        <p class="rp-price">$46.00 AUD</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-image">
+          <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M40 90 a60 60 0 01120 0 v10 h-120 z"/>
+            <path d="M40 100 h120 v14 h-120 z"/>
+          </svg>
+        </div>
+        <p class="rp-name">Embroidered Cap</p>
+        <p class="rp-price">$24.00 AUD</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-col footer-brand">
+        <div class="logo">Field<span>&</span>Fold</div>
+        <p>Print-ready apparel blanks for small studios and startups. Built for the print, worn every day after.</p>
+        <a href="#" class="contact-btn">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Helpful Information</h4>
+        <a href="#">About Us</a>
+        <a href="#">FAQs</a>
+        <a href="#">Blog</a>
+        <a href="#">Sitemap</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+
+      <div class="footer-col newsletter">
+        <h4>Subscribe To Our Newsletter</h4>
+        <p>Be in the know. Be the first to hear about exclusive offers, new products, and more.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email">
+          <button aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="logo">Field<span>&</span>Fold</div>
+      <p>© 2026 Field &amp; Fold — Sample layout built for client review. Not a live store.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.size-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sizeSel').textContent = btn.dataset.size;
+    });
+  });
+
+  document.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click',()=>{
+      document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+      sw.classList.add('active');
+      document.getElementById('colorSel').textContent = sw.dataset.color;
+    });
+  });
+
+  document.querySelectorAll('.thumb').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  const qtyVal = document.getElementById('qtyVal');
+  document.getElementById('qtyMinus').addEventListener('click',()=>{
+    qtyVal.value = Math.max(1, parseInt(qtyVal.value)-1);
+  });
+  document.getElementById('qtyPlus').addEventListener('click',()=>{
+    qtyVal.value = parseInt(qtyVal.value)+1;
+  });
+
+  document.getElementById('addBtn').addEventListener('click',function(){
+    const original = this.textContent;
+    this.textContent = 'Added ✓';
+    setTimeout(()=>{ this.textContent = original; }, 1400);
+  });
+
+  document.querySelectorAll('.acc-item').forEach(item=>{
+    item.querySelector('.acc-head').addEventListener('click',()=>{
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
